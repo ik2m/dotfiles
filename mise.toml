@@ -1,6 +1,10 @@
 # 適用: mise trust && mise dot apply --dry-run && mise dot apply
 # variants の無いエントリは Windows でも同じパスに置く想定
 
+[vars]
+# dotfiles の template からは config_root を直接参照できないので vars 経由で渡す
+dotfiles_root = "{{ config_root }}"
+
 [tasks.update]
 description = "pull して dotfiles を適用する"
 dir = "{{config_root}}"
@@ -25,6 +29,7 @@ variants = [{ os = "linux" }]
 
 [dotfiles."~/Documents/PowerShell/Microsoft.PowerShell_profile.ps1"]
 source = "home/Documents/PowerShell/Microsoft.PowerShell_profile.ps1"
+mode = "template"
 variants = [{ os = "windows" }]
 
 [dotfiles."~/.claude/CLAUDE.md"]
