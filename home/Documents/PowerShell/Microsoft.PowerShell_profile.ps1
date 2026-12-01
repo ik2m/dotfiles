@@ -1,13 +1,7 @@
-# dotfiles の置き場所はマシンごとに違うので、
-# $PROFILE のシンボリックリンクの先からリポジトリを引く
+# Windows ではコピーで配置するのでリンク先からは辿れない。
+# dotfiles の置き場所はマシンごとに違うため、適用時にリポジトリのパスを埋め込む
 function dotup {
-    $target = (Get-Item $PROFILE).ResolveLinkTarget($true)
-    $repo = if ($target) { $target.Directory.Parent.Parent.Parent.FullName }
-    if (-not $repo -or -not (Test-Path (Join-Path $repo 'mise.toml'))) {
-        Write-Error "`$PROFILE が dotfiles へのリンクではありません ($PROFILE)"
-        return
-    }
-    mise -C $repo run update
+    mise -C '{{ vars.dotfiles_root }}' run update
 }
 
 # 公開リポジトリに載せられないマシン固有の設定
