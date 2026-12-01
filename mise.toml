@@ -11,6 +11,8 @@ run = ["git pull --ff-only", "mise dot apply"]
 "~/.config/git/ignore" = { source = "home/.config/git/ignore" }
 "~/.config/mise/config.toml" = { source = "home/.config/mise/config.toml" }
 "~/.gitconfig" = { source = "home/.gitconfig" }
+"~/.claude/settings.json" = { source = "home/.claude/settings.json" }
+"~/.claude/statusline.mjs" = { source = "home/.claude/statusline.mjs" }
 
 # Windows と WSL でホームの表記を変えるため template で描画する
 [dotfiles."~/.config/starship.toml"]
@@ -27,15 +29,6 @@ variants = [{ os = "windows" }]
 
 [dotfiles."~/.claude/CLAUDE.md"]
 source = "home/.claude/CLAUDE.md"
-
-# settings.json と statusline は bash 前提・環境ごとに変えたいので linux のみ
-[dotfiles."~/.claude/settings.json"]
-source = "home/.claude/settings.json"
-variants = [{ os = "linux" }]
-
-[dotfiles."~/.claude/statusline-command.sh"]
-source = "home/.claude/statusline-command.sh"
-variants = [{ os = "linux" }]
 
 # WSL から Windows 側の Chrome を起動する (chrome-devtools MCP 用) ので linux のみ
 [dotfiles."~/.local/bin/start-chrome-debug"]
