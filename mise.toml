@@ -1,12 +1,14 @@
 # 適用: mise trust && mise dot apply --dry-run && mise dot apply
 # variants の無いエントリは Windows でも同じパスに置く想定
-#
-# dotup (mise run dotup) を使うには、マシンごとに ~/.config/mise/config.local.toml へ
-# このリポジトリの場所を書いておく:
-#   [vars]
-#   dotfiles_root = "<このリポジトリのパス>"
+
+[vars]
+# dotfiles の template からは config_root を直接参照できないので vars 経由で渡す
+repo_root = "{{ config_root }}"
 
 [dotfiles]
+# グローバルの dotup タスクがこのリポジトリを見つけられるよう、マシンごとの場所を
+# リポジトリ管理外の config.local.toml に書き込む。既存の内容は残して vars だけマージする
+"~/.config/mise/config.local.toml/dotfiles_root" = { source = "home/.config/mise/dotfiles-root.toml", merge = true, template = "tera" }
 "~/.config/git/ignore" = { source = "home/.config/git/ignore" }
 "~/.config/mise/config.toml" = { source = "home/.config/mise/config.toml" }
 "~/.gitconfig" = { source = "home/.gitconfig" }
