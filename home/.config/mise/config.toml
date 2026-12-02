@@ -7,8 +7,9 @@ starship = "latest"
 [tasks.dotup]
 description = "dotfiles を pull して適用する"
 dir = "{{ vars.dotfiles_root }}"
+# 作業ブランチに居たままだと、そのブランチの dotfiles が適用されてしまう
 # 手元に未 push の変更があるときに、勝手にマージコミットを作らない
-run = ["git pull --ff-only", "mise dot apply"]
+run = ["git switch main", "git pull --ff-only", "mise dot apply"]
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
