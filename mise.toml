@@ -5,6 +5,11 @@
 # dotfiles の template からは config_root を直接参照できないので vars 経由で渡す
 repo_root = "{{ config_root }}"
 
+# copy / symlink はマシンごとに違うので、初回の apply で聞いて config.local.toml に記録する。
+# symlink が普通に使える Linux では聞かない
+[bootstrap.hooks]
+pre-dotfiles = { run = "true", run_windows = "pwsh -NoProfile -File scripts/ask-dotfiles-mode.ps1" }
+
 [dotfiles]
 # グローバルの dotup タスクがこのリポジトリを見つけられるよう、マシンごとの場所を
 # リポジトリ管理外の config.local.toml に書き込む。既存の内容は残して vars だけマージする
