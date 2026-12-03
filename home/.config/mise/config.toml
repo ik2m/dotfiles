@@ -16,3 +16,8 @@ idiomatic_version_file_enable_tools = ["node"]
 
 [settings.tool_update]
 global_auto = true
+
+[tasks.repo-setup]
+description = "GitHub リポジトリの設定を揃える (マージ後にブランチを自動削除)"
+dir = "{{cwd}}"
+run = "gh repo edit --delete-branch-on-merge"
