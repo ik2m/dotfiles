@@ -2,7 +2,3 @@ onboarding = false
 
 [ui.toast]
 delivery = "herdr"
-
-# https://x.com/zaru/status/2074741853564588141
-[experimental]
-switch_ascii_input_source_in_prefix = true
