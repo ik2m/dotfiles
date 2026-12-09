@@ -1,7 +1,7 @@
 onboarding = false
 
 [ui.toast]
-delivery = "off"
+delivery = "herdr"
 
 # https://x.com/zaru/status/2074741853564588141
 [experimental]
