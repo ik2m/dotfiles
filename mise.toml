@@ -10,6 +10,7 @@ repo_root = "{{ config_root }}"
 # リポジトリ管理外の config.local.toml に書き込む。既存の内容は残して vars だけマージする
 "~/.config/mise/config.local.toml/dotfiles_root" = { source = "home/.config/mise/dotfiles-root.toml", merge = true, template = "tera" }
 "~/.config/git/ignore" = { source = "home/.config/git/ignore" }
+"~/.config/herdr/config.toml" = { source = "home/.config/herdr/config.toml" }
 "~/.config/mise/config.toml" = { source = "home/.config/mise/config.toml" }
 "~/.gitconfig" = { source = "home/.gitconfig" }
 "~/.claude/settings.json" = { source = "home/.claude/settings.json" }
