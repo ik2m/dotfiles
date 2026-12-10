@@ -15,22 +15,15 @@
 
 ---
 
-# パッケージマネージャー
+# JavaScript / TypeScript のツール
 
-新規で Node.js プロジェクトを作る場合は pnpm を使うこと。
+新規プロジェクトでは次を使う。
 
-既存のプロジェクトでは、lockfile (`package-lock.json` / `yarn.lock` / `pnpm-lock.yaml`) に合わせたものを使う。
+- パッケージマネージャーは pnpm
+- lint は oxlint、format は oxfmt
+- Vite+ (vite plus)
 
----
-
-# ツールチェーン
-
-新規で JavaScript / TypeScript プロジェクトを立ち上げる場合:
-
-- lint は oxlint、format は oxfmt を優先的に提案する (ESLint / Prettier より優先)
-- 可能であれば Vite+ (vite plus) も優先的に提案する
-
-既存のプロジェクトでは、導入済みのツールに合わせる。
+既存のプロジェクトでは、lockfile (`package-lock.json` / `yarn.lock` / `pnpm-lock.yaml`) と導入済みのツールに合わせる。
 
 ---
 
