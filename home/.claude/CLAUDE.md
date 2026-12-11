@@ -25,6 +25,13 @@
 
 ---
 
+# GitHub リポジトリの初期設定
+
+GitHub リポジトリを新しく作ったときや、リポジトリの初期セットアップをするときは、
+`mise run repo-setup` (マージ後にブランチを自動削除する設定など) を実行するかユーザーに聞く。
+
+---
+
 # Chrome DevTools MCP
 
 WSL では、chrome-devtools MCP を使う前に `start-chrome-debug` を実行して Windows 側の
