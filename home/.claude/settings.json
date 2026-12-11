@@ -9,16 +9,7 @@
   },
   "enabledPlugins": {
     "frontend-design@claude-plugins-official": true,
-    "skill-creator@claude-plugins-official": true,
-    "pstack@cursor-plugins": true
-  },
-  "extraKnownMarketplaces": {
-    "cursor-plugins": {
-      "source": {
-        "source": "github",
-        "repo": "cursor/plugins"
-      }
-    }
+    "skill-creator@claude-plugins-official": true
   },
   "alwaysThinkingEnabled": true,
   "tui": "fullscreen",
