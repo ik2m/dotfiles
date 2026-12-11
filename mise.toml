@@ -41,3 +41,8 @@ source = "home/.claude/CLAUDE.md"
 [dotfiles."~/.local/bin/start-chrome-debug"]
 source = "home/.local/bin/start-chrome-debug"
 variants = [{ os = "linux" }]
+
+# WSL 自体の設定は Windows 側のホームに置く
+[dotfiles."~/.wslconfig"]
+source = "home/.wslconfig"
+variants = [{ os = "windows" }]
