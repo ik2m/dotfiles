@@ -3,6 +3,7 @@ node = "24"
 pnpm = "latest"
 uv = "latest"
 starship = "latest"
+jq = "latest"
 
 [tasks.dotup]
 description = "dotfiles を pull して適用する"
