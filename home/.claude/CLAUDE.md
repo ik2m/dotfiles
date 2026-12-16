@@ -1,30 +1,27 @@
-# コメントの方針
+# 何をどこに書くか
 
-**コードを読めばわかることはコメントに書かない。**
-
-コメントは「コードから読み取れないこと」だけを書く。具体的には、なぜその実装を選んだのか、
-なぜ単純な書き方ではダメなのか、外部仕様やデータ由来の制約、ハマりどころなど。
-
-迷ったら「このコメントを消して困る人がいるか」で判断する。困らないなら消す。
+- コードには How
+- テストコードには What
+- コミットログには Why
+- コードコメントには Why not
 
 ---
 
-# パッケージマネージャー
+# デザインの方針
 
-新規で Node.js プロジェクトを作る場合は pnpm を使うこと。
-
-既存のプロジェクトでは、lockfile (`package-lock.json` / `yarn.lock` / `pnpm-lock.yaml`) に合わせたものを使う。
+不要なセカンダリラベルや説明を避ける。レイアウトに説明させる。
 
 ---
 
-# ツールチェーン
+# JavaScript / TypeScript のツール
 
-新規で JavaScript / TypeScript プロジェクトを立ち上げる場合:
+新規プロジェクトでは次を使う。
 
-- lint は oxlint、format は oxfmt を優先的に提案する (ESLint / Prettier より優先)
-- 可能であれば Vite+ (vite plus) も優先的に提案する
+- パッケージマネージャーは pnpm
+- lint は oxlint、format は oxfmt
+- Vite+ (vite plus)
 
-既存のプロジェクトでは、導入済みのツールに合わせる。
+既存のプロジェクトでは、lockfile (`package-lock.json` / `yarn.lock` / `pnpm-lock.yaml`) と導入済みのツールに合わせる。
 
 ---
 
