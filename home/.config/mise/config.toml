@@ -5,6 +5,7 @@ uv = "latest"
 starship = "latest"
 jq = "latest"
 gh = "latest"
+herdr = "latest"
 
 [tasks.dotup]
 description = "dotfiles を pull して適用する"
